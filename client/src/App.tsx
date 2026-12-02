@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { router } from "./routes/router.tsx";
 import { Toaster } from "react-hot-toast";
 import { SettingsProvider } from "./context/settings-contex.tsx";
+import { TooltipProvider } from "./components/ui/tooltip.tsx";
 
 const queryClient = new QueryClient({
     defaultOptions: {
@@ -19,7 +20,9 @@ function App() {
     return (
         <SettingsProvider>
             <QueryClientProvider client={queryClient}>
-                <RouterProvider router={router} />
+                <TooltipProvider>
+                    <RouterProvider router={router} />
+                </TooltipProvider>
 
                 <Toaster
                     position="bottom-right"
